@@ -1,0 +1,13 @@
+{
+  "name": "maxchef",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node servidor.js",
+    "gerar": "node ferramentas/gerar-site.js",
+    "dev": "node --watch servidor.js",
+    "test": "node --test testes/api.test.js"
+  }
+}

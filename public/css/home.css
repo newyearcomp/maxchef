@@ -1,0 +1,57 @@
+/* Página inicial: fotos da casa, rolagem comum do navegador. */
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.abertura { position: relative; display: grid; background: var(--cafe); color: var(--branco); overflow: hidden; }
+.abertura__foto { grid-area: 1 / 1; height: min(118vw, 74svh); }
+.abertura__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78% !important; }
+.abertura__foto::after { content: ''; position: absolute; inset: 0 0 auto; height: min(118vw, 74svh); background: linear-gradient(#17100d00 45%, #17100d 98%); }
+.abertura__texto { z-index: 1; padding: 0 var(--margem) 40px; margin-top: -76px; display: grid; gap: 16px; justify-items: start; }
+.abertura__texto > p { font-size: var(--t-guia); max-width: 34ch; color: #eadfd8; }
+.abertura__texto > .abertura__agora { display: flex; align-items: center; gap: 10px; font-size: 1.0625rem; font-weight: 600; color: var(--branco); }
+.abertura__agora::before { content: ''; width: 11px; height: 11px; border-radius: 50%; border: 2px solid currentColor; }
+.abertura__agora.esta-aberta::before { background: #6fd05b; border-color: #6fd05b; }
+.abertura .btn--linha:hover { background: var(--branco); border-color: var(--branco); color: var(--cafe); }
+@media (min-width: 800px) {
+  .abertura { grid-template-columns: 1fr minmax(420px, 46%); min-height: min(720px, calc(100svh - var(--topo))); align-items: center; }
+  .abertura__foto { grid-area: 1 / 1 / -1 / -1; position: absolute; inset: 0 0 0 auto; width: 46%; min-width: 420px; height: auto; }
+  .abertura__foto::after { inset: 0; height: auto; background: linear-gradient(90deg, #17100d, #17100d00 34%); }
+  .abertura__texto { grid-area: 1 / 1; margin: 0; padding-block: 64px; gap: 24px; }
+}
+
+.vitrine { padding: clamp(48px, 7vw, 96px) var(--margem); }
+.vitrine header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 32px; margin-bottom: clamp(20px, 3vw, 36px); }
+.vitrine header a, .turnos__texto a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--tijolo); }
+.vitrine ul { list-style: none; padding: 0; display: grid; gap: 32px clamp(16px, 2.4vw, 32px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 800px) { .vitrine ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 559px) { .vitrine li p { display: none; } .vitrine ul { row-gap: 20px; } }
+.vitrine li a { display: block; text-decoration: none; }
+.vitrine img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--raio); }
+.vitrine h3 { margin: 12px 0 4px; font: 700 clamp(1.375rem, 1.2rem + .8vw, 1.75rem)/1.1 var(--fonte-titulo); }
+.vitrine li p { color: #57463e; font-size: 1rem; line-height: 1.45; }
+.vitrine li a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.chamajogo { display: grid; background: var(--cafe); color: var(--branco); }
+.chamajogo__foto { aspect-ratio: 4 / 3; width: 100%; background-repeat: no-repeat; }
+.chamajogo__texto { padding: 36px var(--margem) 48px; display: grid; gap: 18px; justify-items: start; align-content: center; }
+.chamajogo__texto p { max-width: 46ch; font-size: 1.1875rem; color: #eadfd8; }
+@media (min-width: 800px) { .chamajogo { grid-template-columns: 1fr 1fr; } .chamajogo__texto { padding-left: clamp(32px, 5vw, 80px); } }
+
+.turnos { display: grid; gap: 40px clamp(32px, 6vw, 96px); padding: clamp(48px, 7vw, 96px) var(--margem); }
+.turnos__texto { display: grid; gap: 32px; align-content: center; }
+.turnos__texto h2 { margin-bottom: 8px; }
+.turnos__texto p { font-size: 1.1875rem; max-width: 40ch; }
+.turnos__combo { display: grid; gap: 14px; text-decoration: none; align-content: start; }
+.turnos__combo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--raio); }
+.turnos__combo b { display: block; font: 700 1.75rem/1.1 var(--fonte-titulo); margin-bottom: 4px; }
+.turnos__combo:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (min-width: 800px) { .turnos { grid-template-columns: 1fr minmax(0, 560px); } }
+
+.onde { display: grid; background: #f1ede9; }
+.onde .mapa { min-height: 340px; }
+.onde__texto { padding: 40px var(--margem) 48px; display: grid; gap: 18px; align-content: center; justify-items: start; }
+.onde__texto address { font-size: 1.1875rem; }
+.onde__texto [data-distancia] { font-weight: 600; }
+.onde__texto [data-distancia]:empty { display: none; }
+.onde__vias { list-style: none; padding: 0; display: grid; }
+.onde__vias a { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; }
+@media (min-width: 800px) { .onde { grid-template-columns: 1fr 1fr; } .onde .mapa { min-height: 560px; } }

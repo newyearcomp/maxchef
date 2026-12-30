@@ -1,0 +1,55 @@
+<!doctype html>
+<html data-volta="../" lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Participantes do jogo | Max Chef</title>
+<meta name="description" content="Área da equipe para conferir quem participou do jogo.">
+<meta property="og:title" content="Participantes do jogo | Max Chef">
+<meta property="og:description" content="Área da equipe para conferir quem participou do jogo.">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#17100d">
+<link rel="icon" href="https://static.saipos.com/saipos-estatico/site-data/77127/logo/6cf0027ce167580be1a866959cb6fa5f2023-03-27T1819-b3fdb9233bfa591bc2b7559b2d5afd25.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../public/css/base.css">
+<link rel="stylesheet" href="../public/css/paginas.css">
+
+<script defer src="../paginas/dados.js"></script>
+<script defer src="../public/js/local.js"></script>
+<script defer src="../public/js/site.js"></script>
+
+<script defer src="../public/js/balcao.js"></script>
+</head>
+<body class="pg-balcao">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="topo__marca" href="../index.html" aria-label="Max Chef, página inicial"><img src="https://static.saipos.com/saipos-estatico/site-data/77127/logo/6cf0027ce167580be1a866959cb6fa5f2023-03-27T1819-b3fdb9233bfa591bc2b7559b2d5afd25.jpg" alt="" width="56" height="56"><span>Max Chef</span></a>
+  <button class="topo__menu" type="button" aria-expanded="false" aria-controls="abas">Menu</button>
+  <nav class="topo__abas" id="abas" aria-label="Principal">
+    <a href="../index.html">Início</a><a href="../paginas/cardapio.html">Cardápio</a><a href="../paginas/localizacao.html">Como chegar</a><a href="../paginas/jogo.html">Jogo</a><a href="../paginas/contato.html">Contato</a>
+  </nav>
+  <a class="topo__sacola" href="../paginas/sacola.html">Sacola <span class="topo__qtd" data-qtd-sacola>0</span></a>
+</header>
+<main id="conteudo"><div class="balcao"><h1>Balcão</h1><p class="nota"><strong>Modo demonstração.</strong> Aqui aparecem só os jogos feitos neste navegador. Os relatórios dos clientes chegam pelo WhatsApp; para ver todos nesta tela, o site precisa estar publicado com o servidor.</p>
+      <form class="balcao__pin" data-entrar hidden><div class="campo"><label for="pin">PIN da equipe</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off" required></div><button class="btn">Entrar</button><p data-erro role="alert"></p></form>
+      <div data-painel hidden>
+        <p>Compare o código do relatório que chegou no WhatsApp com a lista.</p>
+        <div class="balcao__barra">
+          <div class="campo"><label for="filtro">Nome ou código</label><input id="filtro" type="search" autocomplete="off" placeholder="Ex.: MX-7K2PD"></div>
+          <div class="campo"><label for="periodo">Período</label><select id="periodo" data-periodo><option value="1">Hoje</option><option value="7">7 dias</option><option value="30">30 dias</option></select></div>
+          <button class="btn btn--linha" type="button" data-csv>Baixar planilha</button><button class="btn btn--linha" type="button" data-sair>Sair</button></div>
+        <p class="balcao__resumo" data-resumo role="status"></p>
+        <div class="tabela"><table><thead><tr><th>Hora</th><th>Nome</th><th>Pontos</th><th>Lanches</th><th>Erros</th><th>Código</th></tr></thead><tbody data-linhas></tbody></table></div>
+      </div></div></main>
+<footer class="rodape">
+  <div class="rodape__marca"><strong>Max Chef</strong><span>Max recheio, max sabor</span></div>
+  <p class="rodape__situacao esta-aberta" data-situacao>Aberto até as 23h</p>
+  <address>Avenida Francisco Alfredo Júnior, 497<br>Swiss Park, Campinas/SP</address>
+  <p class="rodape__links"><a href="https://wa.me/5519989612065?text=Ol%C3%A1%2C%20Max%20Chef!">WhatsApp (19) 98961-2065</a>
+  <a href="https://www.instagram.com/maxchefcampinas/">Instagram</a> <a href="https://maxchef.saipos.com/home">Delivery oficial</a></p>
+</footer>
+<div class="aviso" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
