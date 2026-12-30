@@ -13,7 +13,7 @@ const arquivoDe = (rota) => (rota === '/' ? 'index.html'
 function converter(html, volta) {
   return html
     .replace(/(href|src)="(\/(?!\/)[^"#]*)(#[^"]*)?"/g, (_, atributo, caminho, ancora = '') =>
-      `${atributo}="${volta}${/^\/(css|js)\//.test(caminho) ? `public${caminho}` : arquivoDe(caminho)}${ancora}"`)
+      `${atributo}="${volta}${/^\/(css|js|img)\//.test(caminho) ? `public${caminho}` : arquivoDe(caminho)}${ancora}"`)
     .replace('<html ', `<html data-volta="${volta}" `)
     .replace(/<script defer src="[^"]*\/js\/site\.js">/, (s) =>
       `<script defer src="${volta}paginas/dados.js"></script>\n<script defer src="${volta}public/js/local.js"></script>\n${s}`)

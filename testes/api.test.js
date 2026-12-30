@@ -3,7 +3,7 @@ import { after, before, test } from 'node:test';
 import { criarServidor } from '../servidor.js';
 import { abrirBanco } from '../src/banco.js';
 import { produtos, situacao } from '../src/dados.js';
-import { ingredientes, lanches } from '../src/jogo.js';
+import { bancada, ingredientes, lanches } from '../src/jogo.js';
 
 const PIN = 'pin-de-teste';
 let relogio = Date.UTC(2026, 11, 29, 22);
@@ -36,13 +36,18 @@ async function jogar(cliente, dados = {}, segundos = 61, nome = 'Ana') {
   return cliente('/api/jogo/fim', { id, lanches: ['max-cheddar', 'max-egg'], semErro: 1, erros: 2, ...dados });
 }
 
-test('toda receita do jogo usa ingredientes que existem e completa a foto', () => {
+test('toda receita do jogo usa a bancada fixa de 9 ingredientes', () => {
+  assert.equal(bancada.length, 9);
   for (const l of lanches) {
-    const cortes = l.montagem.map((m) => m.corte);
-    l.montagem.forEach((m) => assert.ok(ingredientes[m.id], `${l.nome}: ${m.id}`));
-    assert.deepEqual(cortes, [...cortes].sort((x, y) => y - x), l.nome);
-    assert.ok(cortes[0] < 100 && cortes.at(-1) === 0, l.nome);
-    assert.ok(new Set(l.montagem.map((m) => m.id)).size <= 12, l.nome);
+    l.montagem.forEach((id) => assert.ok(ingredientes[id], `${l.nome}: ${id}`));
+    assert.deepEqual([l.montagem[0], l.montagem.at(-1)], ['pao', 'pao'], l.nome);
+  }
+});
+
+test('imagens usadas nas páginas existem', async () => {
+  for (const c of ['/', '/jogo']) {
+    const html = await (await fetch(base + c)).text();
+    for (const [, img] of html.matchAll(/src="(\/img\/[^"]+)"/g)) assert.equal((await fetch(base + img)).status, 200, img);
   }
 });
 
@@ -83,7 +88,7 @@ test('nome vazio, resultado impossível e partida repetida são recusados', asyn
   assert.equal((await jogar(c, {}, 5)).status, 422); // terminou rápido demais
   assert.equal((await jogar(c, { semErro: 3 })).status, 422);
   assert.equal((await jogar(c, { lanches: ['nao-existe'] })).status, 422);
-  assert.equal((await jogar(c, { lanches: Array(90).fill('max-brie') })).status, 422);
+  assert.equal((await jogar(c, { lanches: Array(90).fill('max-egg') })).status, 422);
   assert.equal((await jogar(c, { lanches: [], semErro: 0, erros: 30 }, 2)).status, 200); // só erros acaba cedo
   const { id } = (await c('/api/jogo/inicio', { nome: 'Bia' })).dados;
   relogio += 61000;

@@ -149,7 +149,7 @@ export function criarServidor({ banco, pin, agora = Date.now }) {
       const produto = caminho.startsWith('/produto/') && porSlug.get(caminho.slice(9));
       if (produto) return html(res, 200, paginaProduto(produto));
       const lanche = caminho.startsWith('/foto-jogo/') && lanchePorSlug.get(caminho.slice(11));
-      if (lanche) return await fotoDoJogo(res, lanche);
+      if (lanche?.foto) return await fotoDoJogo(res, lanche);
       if (await estatico(res, caminho)) return;
       html(res, 404, paginaNaoEncontrada());
     } catch (e) {

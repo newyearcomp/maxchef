@@ -1,18 +1,19 @@
-// Correria do Max Chef: monta os lanches do cardápio sobre a foto real de cada um.
+// Correria do Max Chef: monta os lanches do cardápio com ingredientes sempre no mesmo lugar.
 (() => {
   const { el } = mx;
   const q = (s) => document.querySelector(s);
-  const { regras, ingredientes, lanches } = JSON.parse(q('#dados-jogo').textContent);
+  const { regras, nomes, pecas, lanches } = JSON.parse(q('#dados-jogo').textContent);
   const porSlug = new Map(lanches.map((l) => [l.slug, l]));
   const janela = q('[data-janela]');
   const relatorio = q('[data-relatorio]');
   const passos = [...document.querySelectorAll('[data-passo-jogo]')];
   const bancada = q('[data-bancada]');
   const lista = q('[data-lista]');
-  const acesa = q('[data-acesa]');
+  const prato = q('[data-prato]');
   const recado = q('[data-recado-jogo]');
-  const TECLAS = 12; // ingredientes na bancada: os da receita e mais alguns para confundir
-  const sortear = (v) => v.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+  // O endereço das imagens muda entre o servidor e a versão aberta pelo arquivo; a bancada já traz o certo.
+  const pastaImg = bancada.querySelector('img').src.replace(/[^/]*$/, '');
+  const camada = (receita, i) => (receita[i] !== 'pao' ? receita[i] : i ? 'topo' : 'base');
 
   let jogo = null; // partida em andamento
   let nome = '';
@@ -57,7 +58,7 @@
     if (relatorio.open) relatorio.close();
     // No celular, esconde as barras do navegador quando ele permite.
     if (matchMedia('(pointer: coarse)').matches) document.documentElement.requestFullscreen?.().catch(() => {});
-    jogo = { resta: regras.segundos, antes: performance.now(), feitos: [], semErro: 0, erros: 0, fila: [], livre: true };
+    jogo = { resta: regras.segundos, antes: performance.now(), feitos: [], semErro: 0, erros: 0, livre: true };
     // O jogo não espera a internet: se o registro falhar, o relatório sai sem código.
     jogo.registro = mx.api('/api/jogo/inicio', { nome });
     jogo.registro.catch(() => {});
@@ -67,7 +68,14 @@
   }
 
   const pontos = () => jogo.feitos.length * regras.porLanche + jogo.semErro * regras.semErro;
-  function placar() { q('[data-pontos]').textContent = pontos(); }
+  let recorde = 0;
+  try { recorde = Number(localStorage.getItem('mx_recorde')) || 0; } catch { /* navegação privada */ }
+  function placar() {
+    const p = jogo ? pontos() : 0;
+    if (p > recorde) { recorde = p; try { localStorage.setItem('mx_recorde', p); } catch { /* segue sem guardar */ } }
+    q('[data-pontos]').textContent = p;
+    q('[data-recorde]').textContent = recorde;
+  }
 
   function relogio(agora) {
     if (!jogo) return;
@@ -82,32 +90,24 @@
     else requestAnimationFrame(relogio);
   }
 
+  // Os pedidos seguem a ordem da lista e recomeçam no fim: nada é sorteado.
   function novoLanche() {
-    if (!jogo.fila.length) {
-      // Começa pelos mais simples e não repete enquanto houver lanche novo.
-      const facil = (l) => l.montagem.length <= 6;
-      jogo.fila = jogo.feitos.length ? sortear(lanches) : [...sortear(lanches.filter(facil)), ...sortear(lanches.filter((l) => !facil(l)))];
-      if (jogo.fila[0].slug === jogo.feitos.at(-1)) jogo.fila.push(jogo.fila.shift());
-    }
-    const atual = jogo.fila.shift();
+    const atual = lanches[jogo.feitos.length % lanches.length];
     Object.assign(jogo, { atual, etapa: 0, errou: false, livre: true });
-    q('[data-nome]').textContent = atual.nome;
-    lista.replaceChildren(...atual.montagem.map(({ id }) => el('li', { textContent: ingredientes[id].nome })));
-    q('[data-apagada]').style.cssText = atual.estilo;
-    acesa.style.cssText = `${atual.estilo};clip-path:inset(100% 0 0 0);transition:none`;
-    acesa.getBoundingClientRect();
-    acesa.style.transition = '';
-    q('[data-foto]').classList.remove('pronto');
-
-    const receita = [...new Set(atual.montagem.map((m) => m.id))];
-    const outros = sortear(Object.keys(ingredientes).filter((i) => !receita.includes(i))).slice(0, TECLAS - receita.length);
-    bancada.replaceChildren(...sortear([...receita, ...outros]).map((id) => {
-      const b = el('button', { type: 'button', className: 'tecla' }, el('span', { textContent: ingredientes[id].nome }));
-      b.style.cssText = ingredientes[id].estilo;
-      b.dataset.id = id;
-      return b;
-    }));
+    mostrarPedido(atual, jogo.feitos.length + 1);
     marcar();
+  }
+
+  function mostrarPedido({ nome: titulo, montagem }, numero) {
+    q('[data-numero]').textContent = `Pedido nº ${numero}`;
+    q('[data-nome]').textContent = titulo;
+    lista.replaceChildren(...montagem.map((id, i) => el('li', {}, el('img', { src: `${pastaImg}${camada(montagem, i)}.webp`, alt: '' }), nomes[id])));
+    const pilha = el('div', { className: 'pilha' }, el('img', { className: 'pilha__tabua', src: `${pastaImg}tabua.webp`, alt: '' }));
+    // A escala considera o lanche pronto: ele cresce até caber certinho no espaço.
+    let apoio = 0;
+    pilha.alturas = montagem.map((id, i) => { const p = pecas[camada(montagem, i)]; const z = apoio - p.pe; apoio += p.esp; return z; });
+    pilha.style.setProperty('--alto', apoio + 62);
+    prato.replaceChildren(pilha);
   }
 
   function marcar() {
@@ -119,9 +119,7 @@
 
   function dizer(texto, tipo) {
     recado.textContent = texto;
-    recado.className = 'jogo__recado';
-    recado.getBoundingClientRect(); // recomeça a animação
-    recado.classList.add(tipo);
+    recado.className = `jogo__recado ${tipo}`;
   }
 
   const reagir = (b, classe) => { b.classList.remove(classe); b.getBoundingClientRect(); b.classList.add(classe); };
@@ -133,17 +131,21 @@
   function tocar(b) {
     if (!b || !jogo?.livre) return;
     const { atual } = jogo;
-    if (b.dataset.id !== atual.montagem[jogo.etapa].id) {
+    if (b.dataset.id !== atual.montagem[jogo.etapa]) {
       jogo.erros++;
       jogo.errou = true;
       jogo.resta -= regras.perdeSegundos;
       reagir(b, 'errou');
-      dizer(`−${regras.perdeSegundos} segundos`, 'ruim');
+      dizer(`Ops! Ingrediente errado. −${regras.perdeSegundos} segundos`, 'ruim');
       navigator.vibrate?.(60);
       return;
     }
     reagir(b, 'certo');
-    acesa.style.clipPath = `inset(${atual.montagem[jogo.etapa].corte}% 0 0 0)`;
+    const pilha = prato.firstElementChild;
+    const nova = el('img', { className: 'caindo', src: `${pastaImg}${camada(atual.montagem, jogo.etapa)}.webp`, alt: '' });
+    nova.style.setProperty('--z', pilha.alturas[jogo.etapa]);
+    pilha.append(nova);
+    dizer('Isso!', 'bom');
     jogo.etapa++;
     marcar();
     if (jogo.etapa < atual.montagem.length) return;
@@ -151,8 +153,8 @@
     jogo.feitos.push(atual.slug);
     if (!jogo.errou) jogo.semErro++;
     placar();
-    q('[data-foto]').classList.add('pronto');
-    dizer(`${atual.nome} pronto! +${regras.porLanche + (jogo.errou ? 0 : regras.semErro)}`, 'bom');
+    pilha.classList.add('pronta');
+    dizer(`Pedido entregue! +${regras.porLanche + (jogo.errou ? 0 : regras.semErro)} pontos`, 'bom');
     const partida = jogo;
     setTimeout(() => { if (jogo === partida) novoLanche(); }, 650);
   }
@@ -182,7 +184,8 @@
     return [...n].map(([s, qtd]) => ({ nome: porSlug.get(s).nome, qtd }));
   };
   const quando = (t) => new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', ' às');
-  const capa = (r) => porSlug.get(r.lanches.at(-1)) ?? lanches[1];
+  // Capa do relatório: o último lanche montado que tenha foto publicada.
+  const capa = (r) => r.lanches.map((s) => porSlug.get(s)).filter((l) => l.foto).at(-1) ?? porSlug.get('duchef');
 
   // O nome entra sem os sinais que o WhatsApp usa para negrito e itálico.
   const mensagem = (r) => [
@@ -314,5 +317,7 @@
     botao.disabled = false;
   }
 
+  placar();
+  mostrarPedido(lanches[0], 1);
   explicar();
 })();

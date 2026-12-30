@@ -29,11 +29,11 @@ export function layout({ titulo, descricao, caminho, corpo, css = [], js = [], m
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(descricao)}">
 <meta property="og:locale" content="pt_BR">
-<meta name="theme-color" content="#17100d">
+<meta name="theme-color" content="#8e0909">
 <link rel="icon" href="${loja.logo}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${telaCheia ? 'family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700' : 'family=Asap:ital,wght@0,400..800;1,700&family=Bevan'}&display=swap">
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/paginas.css">
 ${css.map((c) => `<link rel="stylesheet" href="${c}">`).join('\n')}

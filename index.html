@@ -8,11 +8,11 @@
 <meta property="og:title" content="Max Chef | Hamburgueria e almoço no Swiss Park, Campinas">
 <meta property="og:description" content="Almoço das 11h às 14h30 e hambúrguer das 18h às 23h no Swiss Park, em Campinas. Peça pelo WhatsApp.">
 <meta property="og:locale" content="pt_BR">
-<meta name="theme-color" content="#17100d">
+<meta name="theme-color" content="#8e0909">
 <link rel="icon" href="https://static.saipos.com/saipos-estatico/site-data/77127/logo/6cf0027ce167580be1a866959cb6fa5f2023-03-27T1819-b3fdb9233bfa591bc2b7559b2d5afd25.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400..800;1,700&family=Bevan&display=swap">
 <link rel="stylesheet" href="public/css/base.css">
 <link rel="stylesheet" href="public/css/paginas.css">
 <link rel="stylesheet" href="public/css/home.css">
@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script defer src="public/js/mapa.js"></script>
-
+<script defer src="public/js/home.js"></script>
 </head>
 <body class="pg-home">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -34,38 +34,79 @@
   </nav>
   <a class="topo__sacola" href="paginas/sacola.html">Sacola <span class="topo__qtd" data-qtd-sacola>0</span></a>
 </header>
-<main id="conteudo"><section class="abertura" aria-labelledby="t-abertura">
-  <div class="abertura__foto"><img src="https://static.saipos.com/saipos-estatico/img-items/77127/store_item/2b80001d670a423b30b228ecd5b27a50_42606699.jpeg" alt="Max Onion" fetchpriority="high" style="object-position:50% 74%"></div>
-  <div class="abertura__texto">
-    <p class="abertura__agora esta-aberta" data-situacao>Aberto até as 23h</p>
-    <h1 id="t-abertura">Max recheio, max sabor</h1>
-    <p>Hambúrguer de fraldinha no pão feito na casa, à noite. Marmita no almoço. No Swiss Park, em Campinas.</p>
-    <div class="acoes"><a class="btn" href="paginas/cardapio.html">Ver o cardápio</a><a class="btn btn--linha" href="https://wa.me/5519989612065?text=Ol%C3%A1%2C%20Max%20Chef!%20Quero%20fazer%20um%20pedido.">Pedir no WhatsApp</a></div>
+<main id="conteudo"><section class="cena" data-cena aria-label="Burguer da casa">
+<div class="palco">
+  <div class="mesa"></div>
+  <div class="abertura">
+    <h1><span>Max recheio,</span> <span>max sabor</span></h1>
+    <p class="abertura__guia">Hamburgueria à noite e almoço de dia no Swiss Park, em Campinas.</p>
+    <p class="abertura__agora">Aberto até as 23h</p>
+    <div class="abertura__pedir"><a class="btn btn--claro" href="https://wa.me/5519989612065?text=Ol%C3%A1%2C%20Max%20Chef!%20Quero%20pedir%20o%20burguer%20da%20casa.">Pedir o burguer da casa</a>
+      <svg class="laco" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path class="risco" pathLength="1" d="M6 12C90 3 210 3 294 8C200 9 110 14 44 24C120 18 190 17 250 20"/></svg></div>
+    <div class="abertura__ver"><a class="btn btn--linha" href="paginas/cardapio.html">Ver cardápio</a></div>
   </div>
-</section><section class="vitrine" aria-labelledby="t-vitrine">
-  <header><h2 id="t-vitrine">Direto da chapa</h2><a href="paginas/cardapio.html#lanches">Ver todos os lanches</a></header>
-  <ul><li><a href="paginas/produto-max-barbecue.html"><img src="https://static.saipos.com/saipos-estatico/img-items/77127/store_item/7a834ca5ca13e8ee86ce0fccfa18c31a.png" alt="Max Barbecue" loading="lazy"><h3>Max Barbecue</h3><p>Hambúrguer de fraldinha 160g, queijo prato gratinado, bacon crocante, molho barbecue, cebola roxa, tomate, rúcula e molhos especiais no pão brioche.</p></a></li><li><a href="paginas/produto-max-brie.html"><img src="https://static.saipos.com/saipos-estatico/img-items/77127/store_item/719145e4499ebe402d998da6e4509474.png" alt="Max Brie" loading="lazy"><h3>Max Brie</h3><p>Hambúrguer de fraldinha 160g, brie empanado, cebola roxa, tomate, geleia de pimenta, rúcula, barbecue e molhos especiais no pão brioche.</p></a></li><li><a href="paginas/produto-duchef.html"><img src="https://static.saipos.com/saipos-estatico/img-items/77127/store_item/39a6e195733cf6f82af12aa4ba45f859.png" alt="DuChef" loading="lazy"><h3>DuChef</h3><p>Hambúrguer de fraldinha 160g, queijo gratinado, bacon crocante, tomate, alface e molhos especiais no pão bola da casa.</p></a></li><li><a href="paginas/produto-max-egg.html"><img src="https://static.saipos.com/saipos-estatico/img-items/77127/store_item/d5fc89cf5e67e1f352a2b51c91daa4f4.png" alt="Max Egg" loading="lazy"><h3>Max Egg</h3><p>Hambúrguer de fraldinha 160g, queijo gratinado, bacon crocante, tomate, alface, ovo na chapa e molhos especiais no pão bola da casa.</p></a></li><li><a href="paginas/produto-max-cheddar.html"><img src="https://static.saipos.com/saipos-estatico/img-items/77127/store_item/14372bf5bec3636cfb1febdd95af219b.jpeg" alt="Max Cheddar" loading="lazy" style="object-position:50% 38%"><h3>Max Cheddar</h3><p>Hambúrguer de fraldinha 160g, cheddar gratinado, cebola caramelizada e molhos especiais no pão australiano.</p></a></li><li><a href="paginas/produto-max-chicken-crispy.html"><img src="https://static.saipos.com/saipos-estatico/img-items/77127/store_item/17a48896a5818ea11056fa1cffe49ac3.jpeg" alt="Max Chicken Crispy" loading="lazy"><h3>Max Chicken Crispy</h3><p>Filé de frango empanado, tomate, alface e molhos da casa no pão brioche.</p></a></li></ul>
+  <div class="burguer">
+    <img class="tabua" src="public/img/tabua.webp" alt="" width="1400" height="295">
+    <img src="public/img/base.webp" alt="" width="880" height="328" class="camada camada--fixa" style="--z:0">
+    <img src="public/img/bacon.webp" alt="" width="880" height="233" class="camada" style="--z:62;--sobe:70;--gira:-2deg;--i:1;--ini:5;--fim:14"><img src="public/img/cebola.webp" alt="" width="880" height="189" class="camada" style="--z:100;--sobe:126;--gira:2deg;--i:2;--ini:13;--fim:22"><img src="public/img/carne.webp" alt="" width="880" height="317" class="camada" style="--z:104;--sobe:188;--gira:-1.5deg;--i:3;--ini:27;--fim:36"><img src="public/img/queijo.webp" alt="" width="880" height="257" class="camada" style="--z:140;--sobe:272;--gira:2.5deg;--i:4;--ini:39;--fim:47"><img src="public/img/tomate.webp" alt="" width="880" height="174" class="camada" style="--z:185;--sobe:327;--gira:-3deg;--i:5;--ini:50;--fim:58"><img src="public/img/alface.webp" alt="" width="880" height="235" class="camada" style="--z:190;--sobe:384;--gira:2deg;--i:6;--ini:56;--fim:64"><img src="public/img/topo.webp" alt="" width="880" height="374" class="camada" style="--z:235;--sobe:427;--gira:-3deg;--i:7;--ini:67;--fim:76">
+    <div class="espeto"><img src="public/img/espeto.webp" alt="" width="110" height="622"></div>
+    <ul class="chamadas"><li class="chamada chamada--esq" style="--z:100;--m:150;--e:60;--ini:21;--fim:27">
+  <svg class="chamada__oval" viewBox="-4 -6 210 86" preserveAspectRatio="none" aria-hidden="true"><path class="risco" pathLength="1" d="M172 10C120 -2 34 2 12 26C-10 54 48 74 108 72C168 70 206 52 194 28C184 8 130 2 78 8"/></svg>
+  <svg class="chamada__seta" viewBox="0 0 80 60" aria-hidden="true"><path class="risco" pathLength="1" d="M76 8C52 2 26 14 10 44"/><path class="risco risco--ponta" pathLength="1" d="M8 24L9 46L29 39"/></svg>
+  <span>Cebola roxa e bacon</span></li><li class="chamada chamada--dir" style="--z:142;--m:196;--e:134;--ini:35;--fim:41">
+  <svg class="chamada__oval" viewBox="-4 -6 210 86" preserveAspectRatio="none" aria-hidden="true"><path class="risco" pathLength="1" d="M172 10C120 -2 34 2 12 26C-10 54 48 74 108 72C168 70 206 52 194 28C184 8 130 2 78 8"/></svg>
+  <svg class="chamada__seta" viewBox="0 0 80 60" aria-hidden="true"><path class="risco" pathLength="1" d="M76 8C52 2 26 14 10 44"/><path class="risco risco--ponta" pathLength="1" d="M8 24L9 46L29 39"/></svg>
+  <span>Burguer 160g</span></li><li class="chamada chamada--esq" style="--z:186;--m:232;--e:208;--ini:46;--fim:52">
+  <svg class="chamada__oval" viewBox="-4 -6 210 86" preserveAspectRatio="none" aria-hidden="true"><path class="risco" pathLength="1" d="M172 10C120 -2 34 2 12 26C-10 54 48 74 108 72C168 70 206 52 194 28C184 8 130 2 78 8"/></svg>
+  <svg class="chamada__seta" viewBox="0 0 80 60" aria-hidden="true"><path class="risco" pathLength="1" d="M76 8C52 2 26 14 10 44"/><path class="risco risco--ponta" pathLength="1" d="M8 24L9 46L29 39"/></svg>
+  <span>Queijo derretido</span></li><li class="chamada chamada--dir" style="--z:222;--m:276;--e:282;--ini:63;--fim:69">
+  <svg class="chamada__oval" viewBox="-4 -6 210 86" preserveAspectRatio="none" aria-hidden="true"><path class="risco" pathLength="1" d="M172 10C120 -2 34 2 12 26C-10 54 48 74 108 72C168 70 206 52 194 28C184 8 130 2 78 8"/></svg>
+  <svg class="chamada__seta" viewBox="0 0 80 60" aria-hidden="true"><path class="risco" pathLength="1" d="M76 8C52 2 26 14 10 44"/><path class="risco risco--ponta" pathLength="1" d="M8 24L9 46L29 39"/></svg>
+  <span>Alface e tomate</span></li><li class="chamada chamada--dir" style="--z:318;--m:372;--e:356;--ini:75;--fim:80">
+  <svg class="chamada__oval" viewBox="-4 -6 210 86" preserveAspectRatio="none" aria-hidden="true"><path class="risco" pathLength="1" d="M172 10C120 -2 34 2 12 26C-10 54 48 74 108 72C168 70 206 52 194 28C184 8 130 2 78 8"/></svg>
+  <svg class="chamada__seta" viewBox="0 0 80 60" aria-hidden="true"><path class="risco" pathLength="1" d="M76 8C52 2 26 14 10 44"/><path class="risco risco--ponta" pathLength="1" d="M8 24L9 46L29 39"/></svg>
+  <span>Pão brioche</span></li></ul>
+  </div>
+</div></section><section class="virada" data-cena aria-label="Almoço de dia, hambúrguer à noite">
+<div class="virada__palco">
+  <div class="dia turno"><div class="turno__texto"><h2>De dia, marmita</h2>
+    <p>De segunda a sexta, das 11h às 14h30. Marmitas nos tamanhos pequeno e médio.</p>
+    <a class="btn btn--linha" href="paginas/cardapio.html#marmitas">Ver marmitas</a></div>
+    <div class="turno__prato"><img src="public/img/marmita.webp" alt="Marmita com arroz, feijão, carne, fritas e salada" width="1300" height="626" loading="lazy"></div></div>
+  <div class="noite"><div class="noite__dentro turno"><div class="turno__texto"><h2>De noite, hambúrguer</h2>
+    <p>De terça a domingo, das 18h às 23h. São 26 lanches para escolher.</p>
+    <a class="btn btn--linha" href="paginas/cardapio.html#lanches">Ver lanches</a></div>
+    <div class="turno__prato"><img src="public/img/burguer.webp" alt="Hambúrguer com queijo, bacon, tomate e alface" width="900" height="902" loading="lazy"></div></div></div>
+  <div class="virada__relogio"><div class="relogio"><img src="public/img/relogio.webp" alt="" width="760" height="760"><svg viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+<path class="arco-dia" d="M108.0 77.3A84 84 0 0 1 231.1 128.3" fill="none" stroke-width="13"/><path class="arco-noite" d="M150.0 234.0A84 84 0 0 1 108.0 77.3" fill="none" stroke-width="13"/>
+<g class="ponteiro ponteiro--minuto"><path d="M147 172L148.4 48H151.6L153 172Z" fill="#17120f"/></g>
+<g class="ponteiro ponteiro--hora"><path d="M145.500 170L147 82H153L154.500 170Z" fill="#17120f"/></g>
+<circle cx="150" cy="150" r="9" fill="#2b2522"/><circle cx="148" cy="147.500" r="3" fill="#8d8580"/></svg></div></div>
+</div></section><section class="gostinho" aria-labelledby="t-gostinho">
+  <div class="gostinho__topo"><h2 id="t-gostinho">Um gostinho do cardápio</h2><a class="btn" href="paginas/cardapio.html">Ver cardápio completo</a></div>
+  <ul class="vitrine"><li class="vitrine__item"><a href="paginas/produto-max-barbecue.html"><img src="https://static.saipos.com/saipos-estatico/img-items/77127/store_item/7a834ca5ca13e8ee86ce0fccfa18c31a.png" alt="" loading="lazy"><span class="vitrine__nome">Max Barbecue</span></a></li><li class="vitrine__item"><a href="paginas/produto-max-brie.html"><img src="https://static.saipos.com/saipos-estatico/img-items/77127/store_item/719145e4499ebe402d998da6e4509474.png" alt="" loading="lazy"><span class="vitrine__nome">Max Brie</span></a></li><li class="vitrine__item"><a href="paginas/produto-batata-frita-com-cheddar-e-bacon.html"><img src="https://static.saipos.com/saipos-estatico/img-items/77127/store_item/17d6306da0e89471e607d0cba3f89a71.png" alt="" loading="lazy"><span class="vitrine__nome">Batata Frita com Cheddar e Bacon</span></a></li><li class="vitrine__item"><a href="paginas/produto-boquinha-de-anjo-mignon.html"><img src="https://static.saipos.com/saipos-estatico/img-items/77127/store_item/f165d79493f72f9e2edf32e18934c11f.jpeg" alt="" loading="lazy"><span class="vitrine__nome">Boquinha de Anjo Mignon</span></a></li><li class="vitrine__item"><a href="paginas/produto-max-egg.html"><img src="https://static.saipos.com/saipos-estatico/img-items/77127/store_item/d5fc89cf5e67e1f352a2b51c91daa4f4.png" alt="" loading="lazy"><span class="vitrine__nome">Max Egg</span></a></li></ul>
+  <div class="gostinho__listas">
+    <div><h3>Todos os lanches</h3>
+      <p class="lanches"><a href="paginas/produto-max-onion.html">Max Onion</a> <a href="paginas/produto-max-cheddar.html">Max Cheddar</a> <a href="paginas/produto-max-brie.html">Max Brie</a> <a href="paginas/produto-max-barbecue.html">Max Barbecue</a> <a href="paginas/produto-duchef.html">DuChef</a> <a href="paginas/produto-max-egg.html">Max Egg</a> <a href="paginas/produto-max-honey.html">Max Honey</a> <a href="paginas/produto-max-tasty.html">Max Tasty</a> <a href="paginas/produto-max-cheeseburguer.html">Max Cheeseburguer</a> <a href="paginas/produto-max-vegetariano.html">Max Vegetariano</a> <a href="paginas/produto-max-kids.html">Max Kids</a></p></div>
+    <div><h3>Por categoria</h3><ul class="precos"><li><a href="paginas/cardapio.html#combos"><span>Combos</span><span>13 opções</span></a></li><li><a href="paginas/cardapio.html#lanches"><span>Hambúrgueres</span><span>11 opções</span></a></li><li><a href="paginas/cardapio.html#frango"><span>Lanches de frango</span><span>8 opções</span></a></li><li><a href="paginas/cardapio.html#mignon"><span>Lanches de filé mignon</span><span>7 opções</span></a></li><li><a href="paginas/cardapio.html#porcoes"><span>Porções</span><span>5 opções</span></a></li><li><a href="paginas/cardapio.html#marmitas"><span>Marmitas</span><span>2 opções</span></a></li><li><a href="paginas/cardapio.html#bebidas"><span>Bebidas</span><span>19 opções</span></a></li><li><a href="paginas/cardapio.html#sucos"><span>Sucos</span><span>8 opções</span></a></li><li><a href="paginas/cardapio.html#sobremesas"><span>Sobremesas</span><span>31 opções</span></a></li><li><a href="paginas/cardapio.html#diversos"><span>Molhos e pão</span><span>3 opções</span></a></li></ul></div>
+  </div>
 </section><section class="chamajogo" aria-labelledby="t-jogo">
-  <div class="chamajogo__foto" style="background-image:url(https://static.saipos.com/saipos-estatico/img-items/77127/store_item/744b05d5e288e6259433a895298625f2.png);background-size:135.90% auto;background-position:58.44% 99.79%" role="img" aria-label="Max Cheddar"></div>
-  <div class="chamajogo__texto"><h2 id="t-jogo">Você monta o lanche em 60 segundos?</h2>
-    <p>No jogo, a comanda traz os lanches de verdade da casa, com a receita de cada um. Monte quantos conseguir e mande seu relatório no WhatsApp da Max Chef.</p>
+  <div class="chamajogo__texto"><h2 id="t-jogo">Correria do Max Chef</h2>
+    <p>Você tem 60 segundos na cozinha. Monte cada pedido na ordem da comanda e mande seu relatório no WhatsApp da Max Chef.</p>
     <a class="btn" href="paginas/jogo.html">Jogar agora</a></div>
-</section><section class="turnos" aria-label="Almoço e jantar">
-  <div class="turnos__texto">
-    <div><h2>Almoço</h2><p>De segunda a sexta, das 11h às 14h30. Marmitas nos tamanhos pequeno e médio.</p><a href="paginas/cardapio.html#marmitas">Ver marmitas</a></div>
-    <div><h2>Jantar</h2><p>De terça a domingo, das 18h às 23h. São 26 lanches, porções e combos.</p><a href="paginas/cardapio.html#combos">Ver combos</a></div>
-  </div>
-  <a class="turnos__combo" href="paginas/produto-combo-max-para-dois.html"><img src="https://static.saipos.com/saipos-estatico/img-items/77127/store_item/0ba416db6cdcf39d0c1c8f5ba46b97fd.png" alt="Combo Max para dois" loading="lazy"><span><b>Combo Max para dois</b> 2 lanches, batata grande com cheddar e bacon, 2 refrigerantes e 2 cookies</span></a>
+  <div class="comanda"><p class="comanda__titulo">Monte nesta ordem</p>
+    <ol><li><img src="public/img/base.webp" alt="" width="880" height="328" loading="lazy"><span>Pão</span></li><li><img src="public/img/carne.webp" alt="" width="880" height="317" loading="lazy"><span>Hambúrguer</span></li><li><img src="public/img/queijo.webp" alt="" width="880" height="257" loading="lazy"><span>Queijo</span></li><li><img src="public/img/alface.webp" alt="" width="880" height="235" loading="lazy"><span>Alface</span></li><li><img src="public/img/topo.webp" alt="" width="880" height="374" loading="lazy"><span>Pão</span></li></ol></div>
 </section><section class="onde" aria-labelledby="t-onde">
   <div class="mapa" data-mapa></div>
   <div class="onde__texto"><h2 id="t-onde">Estamos no Swiss Park</h2>
     <address>Avenida Francisco Alfredo Júnior, 497<br>Swiss Park, Campinas/SP</address>
-    <p data-distancia role="status"></p>
-    <div class="acoes"><button type="button" class="btn" data-localizar>Ver minha distância</button><a class="btn btn--linha" href="paginas/localizacao.html">Como chegar</a></div>
-    <ul class="onde__vias"><li><a href="https://wa.me/5519989612065?text=Ol%C3%A1%2C%20Max%20Chef!"><b>WhatsApp</b> (19) 98961-2065</a></li>
-    <li><a href="https://www.instagram.com/maxchefcampinas/"><b>Instagram</b> @maxchefcampinas</a></li>
-    <li><a href="https://maxchef.saipos.com/home"><b>Delivery oficial</b> maxchef.saipos.com</a></li></ul></div>
-</section></main>
+    <dl><div><dt>Almoço</dt><dd>De segunda a sexta, das 11h às 14h30</dd></div><div><dt>Hambúrguer</dt><dd>De terça a domingo, das 18h às 23h</dd></div></dl>
+    <div class="onde__acoes"><button type="button" class="btn" data-localizar>Ver minha distância</button><a class="btn btn--linha" href="paginas/localizacao.html">Como chegar</a></div>
+    <p data-distancia role="status"></p></div>
+</section><section class="fale" aria-labelledby="t-fale"><h2 id="t-fale">Fale com a gente</h2>
+  <ul><li><a href="https://wa.me/5519989612065?text=Ol%C3%A1%2C%20Max%20Chef!"><strong>WhatsApp</strong><span>(19) 98961-2065</span></a></li>
+  <li><a href="https://www.instagram.com/maxchefcampinas/"><strong>Instagram</strong><span>@maxchefcampinas</span></a></li>
+  <li><a href="https://maxchef.saipos.com/home"><strong>Delivery oficial</strong><span>Peça para entregar</span></a></li></ul></section></main>
 <footer class="rodape">
   <div class="rodape__marca"><strong>Max Chef</strong><span>Max recheio, max sabor</span></div>
   <p class="rodape__situacao esta-aberta" data-situacao>Aberto até as 23h</p>

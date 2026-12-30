@@ -1,13 +1,12 @@
 # Visual do site
 
-O site é realista: as fotos da própria Max Chef fazem o trabalho. Não há ilustrações.
+Vermelho tijolo e mostarda, letras Bevan (títulos) e Asap (texto), e um hambúrguer que se monta com a rolagem. Tudo com imagem realista, sem desenho.
 
-- **Fotos:** só as publicadas pela loja no delivery oficial. Item sem foto aparece só com texto, nunca com imagem de outro produto.
-- **Cores:** café `#17100d` (a madeira escura das fotos), vermelho `#b3161b` (o do logotipo), branco e areia `#f1ede9`.
-- **Letras:** Barlow Condensed nos títulos, Barlow no texto.
-- **Rolagem:** a normal do navegador. Nenhuma cena presa e nenhuma animação ligada à rolagem.
+- **Cena 1:** as camadas caem uma a uma sobre a tábua conforme a pessoa rola. Os nomes dos ingredientes aparecem quando cada camada pousa.
+- **Cena 2:** o relógio gira do almoço para a noite, e a marmita dá lugar ao hambúrguer.
+- **Movimento:** CSS ligado à rolagem (`view-timeline`). `public/js/home.js` cobre navegadores sem esse recurso. Com "reduzir movimento" ligado, tudo aparece montado.
 - **Preços:** no cardápio, na página do produto e na sacola. Em nenhum outro lugar.
 
 ## Jogo
 
-Ocupa a tela toda e não rola. De cima para baixo: tempo e pontos, nome do lanche, receita, foto e ingredientes. A foto real do lanche começa apagada e acende de baixo para cima a cada ingrediente certo. As receitas são as do cardápio oficial; a ordem segue a foto.
+Tela cheia, sem rolagem. De cima para baixo: tempo, pontos e recorde; comanda com o nome do lanche e a receita; prato; nove ingredientes. Os ingredientes ficam sempre no mesmo lugar e os pedidos chegam sempre na mesma ordem.

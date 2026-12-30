@@ -26,7 +26,8 @@ O site abre em http://localhost:4310. A equipe usa http://localhost:4310/balcao 
 | O quê | Onde |
 |---|---|
 | Preços, produtos, horários, endereço, WhatsApp | `src/dados.js` |
-| Lanches, receitas, tempo e pontos do jogo | `src/jogo.js` |
+| Lanches, receitas, ingredientes, tempo e pontos do jogo | `src/jogo.js` |
+| Camadas do hambúrguer (cena da página inicial e jogo) | `src/pecas.js`, `public/img/` |
 | Funcionamento e visual do jogo | `public/js/jogo.js`, `public/css/jogo.css` |
 | Página inicial | `src/home.js` |
 | Demais páginas | `src/paginas.js` |
@@ -44,6 +45,7 @@ No fim da partida, o cliente manda o relatório para o WhatsApp da loja com nome
 
 O jogo roda no celular do cliente, então o servidor só confere se o resultado é possível.
 
-## Fotos
+## Imagens
 
-As fotos vêm direto do delivery oficial (`static.saipos.com`). Se a loja trocar uma foto lá, o endereço muda e precisa ser atualizado em `src/dados.js` e `src/jogo.js`.
+- **Produtos:** as fotos vêm direto do delivery oficial (`static.saipos.com`). Se a loja trocar uma foto lá, o endereço muda e precisa ser atualizado em `src/dados.js` e `src/jogo.js`.
+- **Cenas e ingredientes:** as imagens de `public/img/` foram geradas por IA e recortadas para a animação. São ilustrativas e não mostram um produto específico da loja.

@@ -1,75 +1,83 @@
-/* Jogo em tela cheia: nada rola, tudo cabe na altura visível do aparelho. */
-.pg-jogo { background: #17100d; color: #fff; overflow: hidden; overscroll-behavior: none; }
+/* Jogo em tela cheia: nada rola e nada muda de lugar durante a partida. */
+.pg-jogo { --fonte-titulo: 'Barlow Condensed', 'Arial Narrow', sans-serif; --fonte-texto: 'Barlow', 'Segoe UI', system-ui, sans-serif; background: #241916; color: #fff9eb; overflow: hidden; overscroll-behavior: none; }
+.pg-jogo h2 { font-weight: 700; line-height: 1; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .jogo {
-  position: fixed; inset: 0; height: 100dvh; display: grid; gap: 8px;
-  grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
-  grid-template-areas: 'barra' 'comanda' 'foto' 'bancada';
-  padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  position: fixed; inset: 0; height: 100dvh; width: min(100%, 740px); margin-inline: auto; display: grid; gap: 8px;
+  grid-template: auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  grid-template-areas: 'barra' 'placar' 'tempo' 'cozinha' 'bancada';
+  padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
 }
-.jogo__barra { grid-area: barra; display: grid; grid-template-columns: 44px 1fr auto 44px; align-items: center; gap: 10px; }
-.jogo__sair, .jogo__ajuda { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #33251e; color: #fff; font: 600 1.125rem/1 var(--fonte-texto); text-decoration: none; }
-.jogo__tempo, .jogo__pontos { font: 700 1.875rem/1 var(--fonte-titulo); font-variant-numeric: tabular-nums; }
-.jogo__tempo { position: relative; display: flex; align-items: baseline; gap: 2px; padding-bottom: 9px; }
-.jogo__tempo small { font-size: 1.125rem; }
-.jogo__tempo i { position: absolute; inset: auto 0 0; height: 5px; border-radius: 3px; background: #fff; transform-origin: 0 50%; }
-.jogo__tempo.acabando { color: #ff8a73; }
-.jogo__tempo.acabando i { background: #f0432b; }
-.jogo__pontos { padding-bottom: 9px; }
-.jogo__pontos small { font: 500 .9375rem/1 var(--fonte-texto); }
+.jogo__barra { grid-area: barra; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 10px; }
+.jogo__redondo { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #3b2923; color: #fff; font: 600 1.125rem/1 var(--fonte-texto); text-decoration: none; }
+.jogo__marca { text-align: center; font: 700 1.375rem/1 var(--fonte-titulo); }
+.jogo__marca span { color: #ffb957; }
+.jogo__placar { grid-area: placar; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.jogo__placar div { padding: 6px; border-radius: 12px; background: #3b2923; text-align: center; }
+.jogo__placar dt { color: #e0c2b2; font-size: .8125rem; line-height: 1.1; }
+.jogo__placar dd { margin: 0; color: #ffe2a3; font: 700 1.625rem/1.1 var(--fonte-titulo); font-variant-numeric: tabular-nums; }
+.jogo__placar .acabando { background: var(--tijolo); }
+.jogo__placar .acabando :is(dt, dd) { color: #fff; }
+.jogo__tempo { grid-area: tempo; height: 7px; border-radius: 9px; background: #55382e; overflow: hidden; }
+.jogo__tempo i { display: block; height: 100%; background: #f7b741; transform-origin: 0 50%; }
 
-.jogo__comanda { grid-area: comanda; padding: 10px 14px 12px; border-radius: 6px; background: #fbf8f4; color: #1d1410; }
-.jogo__comanda h2 { font-size: 1.75rem; line-height: 1; margin-bottom: 6px; }
-.jogo__comanda ol { list-style: none; padding: 0; margin: 0 -6px; display: flex; flex-wrap: wrap; gap: 3px 4px; font-size: .9375rem; line-height: 1.25; min-height: 3.9em; align-content: flex-start; }
-.jogo__comanda li { padding: 2px 6px; border-radius: 4px; font-weight: 500; }
-.jogo__comanda li.feito { color: #756259; text-decoration: line-through; }
-.jogo__comanda li[aria-current] { background: var(--tijolo); color: #fff; font-weight: 700; }
+.jogo__cozinha { grid-area: cozinha; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; min-height: 0; padding: 10px; border-radius: 17px; color: #34271e; background: #a3631f url(../img/parede.webp) 50% 60% / cover; }
+.jogo__comanda { padding: 8px 10px 10px; border-radius: 8px; background: #fffdfa; text-align: center; box-shadow: 0 3px 8px rgb(20 6 0 / .4); }
+.jogo__comanda p { margin: 0 auto; color: #7d5a45; font-size: .8125rem; font-weight: 600; line-height: 1.1; }
+.jogo__comanda h2 { font-size: 1.625rem; margin: 2px 0 6px; }
+/* Altura reservada para a maior receita: a bancada não se mexe quando troca o pedido. */
+.jogo__comanda ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, 40px); gap: 4px; }
+.jogo__comanda li { display: grid; grid-template-rows: 1fr auto; justify-items: center; padding: 3px 2px 2px; border-radius: 6px; background: #f3e9d9; font-size: .6875rem; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+.jogo__comanda li img { width: 38px; height: 100%; min-height: 0; object-fit: contain; }
+.jogo__comanda li.feito { background: #b8dfb3; }
+.jogo__comanda li[aria-current] { background: #ffe3ae; box-shadow: 0 0 0 2px #c9730a; }
+.jogo__prato { position: relative; min-height: 0; container-type: size; }
+.pilha { --u: min(98cqh / var(--alto), 88cqw / 536); position: absolute; left: 50%; bottom: 0; width: calc(400 * var(--u)); height: calc(var(--alto) * var(--u)); translate: -50% 0; }
+.pilha img { position: absolute; left: 0; width: 100%; max-width: none; bottom: calc((var(--z) + 62) * var(--u)); filter: drop-shadow(0 2px 2px rgb(20 4 0 / .45)); }
+.pilha .pilha__tabua { left: -17%; width: 134%; bottom: 0; }
+.pilha .caindo { animation: cai .2s cubic-bezier(.4, 0, .8, .7); }
+@keyframes cai { from { transform: translateY(-60cqh); } to { transform: none; } }
+.pilha.pronta { animation: entrega .3s .35s ease-in forwards; }
+@keyframes entrega { to { transform: translateX(110cqw); opacity: 0; } }
+.jogo__recado { min-height: 1.5em; margin: 0 auto; color: #fff; font-size: .9375rem; font-weight: 700; line-height: 1.5; text-align: center; text-shadow: 0 1px 3px #0009; }
+.jogo__recado.ruim { color: #ffd45e; }
 
-.jogo__foto { grid-area: foto; position: relative; justify-self: center; align-self: center; height: 100%; max-width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; container-type: size; }
-.jogo__apagada, .jogo__acesa { position: absolute; inset: 0; background-repeat: no-repeat; }
-.jogo__apagada { filter: grayscale(1) brightness(.38); }
-.jogo__acesa { transition: clip-path .22s ease-out; }
-.jogo__recado { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; width: max-content; max-width: 94%; padding: 7px 14px; border-radius: 6px; background: #17100de6; font-weight: 700; text-align: center; opacity: 0; }
-.jogo__recado.bom, .jogo__recado.ruim { animation: recado .9s ease-out; }
-.jogo__recado.ruim { background: var(--tijolo); }
-@keyframes recado { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
-
-.jogo__bancada { grid-area: bancada; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; align-content: end; }
-.tecla { position: relative; aspect-ratio: 4 / 3; width: 100%; min-width: 0; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background-color: #33251e; background-repeat: no-repeat; touch-action: manipulation; }
-.tecla span { position: absolute; inset: auto 0 0; padding: 16px 3px 4px; background: linear-gradient(#17100d00, #17100dd9 45%, #17100df2); color: #fff; font: 600 .75rem/1.08 var(--fonte-texto); text-align: center; overflow-wrap: anywhere; }
-.tecla:active { transform: scale(.96); }
+.jogo__bancada { grid-area: bancada; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tecla { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 2px; height: clamp(58px, 11dvh, 92px); padding: 6px 6px 5px; border: 0; border-radius: 12px; background: #fff2df; color: #42291d; box-shadow: 0 3px 0 #b99169; font: 700 .875rem/1.1 var(--fonte-texto); touch-action: manipulation; }
+.tecla img { height: 100%; width: 100%; min-height: 0; object-fit: contain; pointer-events: none; filter: drop-shadow(0 2px 2px rgb(60 20 0 / .35)); }
+.tecla:active { transform: translateY(3px); box-shadow: none; }
 .tecla.certo { animation: certo .3s; }
 .tecla.errou { animation: errou .32s; }
-@keyframes certo { 0% { box-shadow: 0 0 0 4px #6fd05b; } 100% { box-shadow: 0 0 0 4px #6fd05b00; } }
-@keyframes errou { 0%, 100% { transform: none; box-shadow: 0 0 0 4px #f0432b; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-@media (max-height: 600px) and (max-aspect-ratio: 1/1) {
+@keyframes certo { from { background: #b8dfb3; } }
+@keyframes errou { 0%, 100% { transform: none; background: #ffb3a3; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) {
   .jogo { gap: 6px; }
-  .tecla { aspect-ratio: 8 / 5; }
-  .jogo__comanda { padding: 6px 10px; }
-  .jogo__comanda h2 { font-size: 1.375rem; margin-bottom: 3px; }
-  .jogo__comanda ol { font-size: .8125rem; }
+  .jogo__comanda { padding: 5px 8px 7px; }
+  .jogo__comanda h2 { font-size: 1.375rem; margin: 0 0 4px; }
+  .jogo__comanda ol { grid-template-rows: repeat(2, 32px); }
 }
-/* Computador, tablet deitado e celular deitado */
-@media (min-aspect-ratio: 1/1) {
-  .jogo { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: 'barra barra' 'foto comanda' 'foto bancada'; gap: clamp(8px, 1.6vh, 20px) clamp(12px, 2vw, 32px); padding-inline: max(clamp(12px, 3vw, 48px), env(safe-area-inset-left)); }
-  .jogo__foto { align-self: start; height: auto; width: min(100%, calc((100dvh - 90px) * 4 / 3)); }
-  .jogo__bancada { align-content: start; justify-self: center; width: min(100%, calc((100dvh - 250px) * 1.72)); gap: clamp(6px, 1.2vh, 14px); }
+@media (min-width: 700px) and (min-height: 700px) {
+  .jogo__comanda h2 { font-size: 2.125rem; }
+  .jogo__comanda ol { grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: 58px; }
+  .jogo__comanda li { font-size: .75rem; white-space: normal; text-align: center; }
+  .jogo__comanda li img { width: 52px; }
+  .tecla { font-size: 1rem; }
 }
-@media (min-width: 900px) and (min-height: 600px) {
-  .jogo__comanda { padding: 18px 22px; }
-  .jogo__comanda h2 { font-size: 2.75rem; }
-  .jogo__comanda ol { font-size: 1.1875rem; }
-  .tecla span { font-size: .9375rem; padding: 24px 6px 8px; }
-  .jogo__recado { font-size: 1.375rem; }
-}
-@media (max-height: 460px) and (min-aspect-ratio: 1/1) {
-  .jogo__comanda { padding: 5px 10px; }
-  .jogo__comanda h2 { font-size: 1.25rem; margin-bottom: 2px; }
-  .jogo__comanda ol { font-size: .8125rem; min-height: 0; gap: 0 2px; }
-  .jogo__bancada { width: min(100%, calc((100dvh - 165px) * 1.9)); }
-  .tecla span { font-size: .6563rem; }
+/* Celular deitado */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .jogo { width: 100%; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: 'cozinha barra' 'cozinha placar' 'cozinha bancada'; padding-left: max(12px, env(safe-area-inset-left)); }
+  .jogo__tempo { display: none; }
+  .jogo__cozinha { gap: 2px; }
+  .jogo__comanda { padding: 4px 8px 6px; }
+  .jogo__comanda h2 { font-size: 1.25rem; margin: 0 0 3px; }
+  .jogo__comanda ol { grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: 38px; gap: 3px; }
+  .jogo__comanda li { font-size: 0; }
+  .jogo__comanda li img { width: 100%; }
+  .jogo__placar div { padding: 3px; }
+  .tecla { height: auto; }
+  .jogo__bancada { grid-template-rows: repeat(3, minmax(0, 1fr)); }
 }
 
 /* Janelas */

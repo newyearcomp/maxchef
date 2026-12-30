@@ -1,7 +1,8 @@
 import { adicionais, categorias, comAdicionais, dinheiro, loja, produtos } from './dados.js';
 import { home } from './home.js';
-import { ingredientes, lanches, regras } from './jogo.js';
+import { bancada, fotosAjuda, ingredientes, lanches, regras } from './jogo.js';
 import { esc, layout, linkZap } from './layout.js';
+import { pecas } from './pecas.js';
 
 const foto = (p, prioridade) => `<img src="${p.foto}" alt="${esc(p.nome)}"${prioridade ? ' fetchpriority="high"' : ' loading="lazy"'}${p.pos ? ` style="object-position:${p.pos}"` : ''}>`;
 const semAcento = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -86,34 +87,41 @@ function paginaLocalizacao() {
 
 function paginaJogo() {
   const dados = {
-    regras, ingredientes, zap: loja.whatsapp,
-    lanches: lanches.map(({ slug, nome, estilo, foto: f, montagem }) => ({ slug, nome, estilo, foto: f, montagem })),
+    regras, pecas, lanches,
+    nomes: Object.fromEntries(bancada.map((id) => [id, ingredientes[id].nome])),
   };
   const max = regras.porLanche + regras.semErro;
-  const exemplo = lanches.find((l) => l.slug === 'max-barbecue');
   return layout({
     titulo: 'Correria do Max Chef | Jogo', caminho: '/jogo', css: ['/css/jogo.css'], js: ['/js/jogo.js'], classe: 'pg-jogo', telaCheia: true,
     descricao: `Monte os lanches da Max Chef em ${regras.segundos} segundos e mande seu relatório para a loja.`,
     corpo: `<main class="jogo" id="conteudo">
   <h1 class="so-leitor">Correria do Max Chef</h1>
   <header class="jogo__barra">
-    <a class="jogo__sair" href="/" aria-label="Sair do jogo">✕</a>
-    <p class="jogo__tempo" data-tempo-caixa><span class="so-leitor">Tempo: </span><b data-tempo>${regras.segundos}</b><small>s</small><i data-barra></i></p>
-    <p class="jogo__pontos"><b data-pontos>0</b> <small>pontos</small></p>
-    <button class="jogo__ajuda" type="button" data-ajuda aria-label="Como jogar">?</button>
+    <a class="jogo__redondo" href="/" aria-label="Sair do jogo">✕</a>
+    <p class="jogo__marca" aria-hidden="true">Max Chef <span>Correria na cozinha</span></p>
+    <button class="jogo__redondo" type="button" data-ajuda aria-label="Como jogar">?</button>
   </header>
-  <section class="jogo__comanda" aria-live="polite"><h2 data-nome>${lanches[0].nome}</h2><ol data-lista></ol></section>
-  <div class="jogo__foto" data-foto><div class="jogo__apagada" data-apagada></div><div class="jogo__acesa" data-acesa></div><p class="jogo__recado" data-recado-jogo role="status"></p></div>
-  <div class="jogo__bancada" data-bancada role="group" aria-label="Ingredientes"></div>
+  <dl class="jogo__placar">
+    <div data-tempo-caixa><dt>Tempo</dt><dd><span data-tempo>${regras.segundos}</span>s</dd></div>
+    <div><dt>Pontos</dt><dd data-pontos>0</dd></div>
+    <div><dt>Recorde</dt><dd data-recorde>0</dd></div>
+  </dl>
+  <div class="jogo__tempo"><i data-barra></i></div>
+  <section class="jogo__cozinha">
+    <div class="jogo__comanda"><p data-numero>Pedido nº 1</p><h2 data-nome aria-live="polite">${lanches[0].nome}</h2><ol data-lista></ol></div>
+    <div class="jogo__prato" data-prato></div>
+    <p class="jogo__recado" data-recado-jogo role="status"></p>
+  </section>
+  <div class="jogo__bancada" data-bancada role="group" aria-label="Ingredientes">${bancada.map((id) => `<button class="tecla" type="button" data-id="${id}"><img src="${ingredientes[id].foto}" alt="" draggable="false"><span>${ingredientes[id].nome}</span></button>`).join('')}</div>
 </main>
 <dialog class="janela" data-janela aria-labelledby="janela-titulo">
   <div class="passo-jogo" data-passo-jogo>
-    <div class="passo-jogo__foto" style="${exemplo.estilo}"></div>
+    <div class="passo-jogo__foto" style="${fotosAjuda.lanche}"></div>
     <h2 id="janela-titulo">Monte o lanche da comanda</h2>
-    <p>O nome do lanche aparece em cima e a receita logo abaixo. Toque nos ingredientes na ordem da lista: a foto vai se completando de baixo para cima.</p>
+    <p>O nome do lanche aparece em cima e a receita logo abaixo. Toque nos ingredientes na ordem da lista: o lanche vai sendo montado de baixo para cima.</p>
   </div>
   <div class="passo-jogo" data-passo-jogo hidden>
-    <ul class="passo-jogo__trio">${['bacon', 'cebola-roxa', 'cheddar'].map((i) => `<li style="${ingredientes[i].estilo}"></li>`).join('')}</ul>
+    <ul class="passo-jogo__trio">${fotosAjuda.trio.map((e) => `<li style="${e}"></li>`).join('')}</ul>
     <h2>São ${regras.segundos} segundos</h2>
     <p>Cada lanche pronto vale ${regras.porLanche} pontos, ou ${max} se você não errar nenhum ingrediente. Cada erro tira ${regras.perdeSegundos} segundos do relógio.</p>
   </div>
@@ -194,7 +202,7 @@ export const rotas = {
   '/': () => layout({
     titulo: 'Max Chef | Hamburgueria e almoço no Swiss Park, Campinas', caminho: '/', mapa: true, classe: 'pg-home',
     descricao: 'Almoço das 11h às 14h30 e hambúrguer das 18h às 23h no Swiss Park, em Campinas. Peça pelo WhatsApp.',
-    css: ['/css/home.css'], corpo: home(),
+    css: ['/css/home.css'], js: ['/js/home.js'], corpo: home(),
   }),
   '/cardapio': paginaCardapio,
   '/localizacao': paginaLocalizacao,
